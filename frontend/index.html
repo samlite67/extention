@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktop AI Agent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Desktop AI Agent</h1>
+            <p class="subtitle">Plan & Execute Tasks with Local AI Models</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <label for="goal-input">What do you want to accomplish?</label>
+                <textarea 
+                    id="goal-input" 
+                    placeholder="Example: Create a landing page with HTML, CSS, and an image..."
+                    rows="4"
+                ></textarea>
+
+                <div class="button-group">
+                    <button id="plan-btn" class="btn btn-primary">📋 Plan Steps</button>
+                    <button id="run-btn" class="btn btn-success">🚀 Run Full Agent</button>
+                </div>
+
+                <div id="status" class="status hidden"></div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <h2>Results</h2>
+                <div id="output" class="output-box">
+                    <p class="placeholder">Agent results will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <button id="settings-toggle" class="btn btn-small">⚙️ Settings</button>
+            <div id="settings-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Settings</h3>
+                    <label>
+                        Backend URL:
+                        <input type="text" id="backend-url" value="http://127.0.0.1:8000">
+                    </label>
+                    <label>
+                        Max Steps:
+                        <input type="number" id="max-steps" value="5" min="1" max="20">
+                    </label>
+                    <div class="modal-buttons">
+                        <button id="save-settings" class="btn btn-small btn-primary">Save</button>
+                        <button id="close-settings" class="btn btn-small">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
